@@ -73,7 +73,9 @@ function loadWidget(config) {
 			Live2D.captureFrame = true;
 		});
 		document.querySelector("#waifu-tool .fa-info-circle").addEventListener("click", () => {
-			open("/about");
+			// 在当前页跳转：开了 pjax 就无刷新跳转（音乐不断），否则普通跳转
+			if (window.pjax && typeof window.pjax.loadUrl === "function") window.pjax.loadUrl("/about/");
+			else location.href = "/about/";
 		});
 		document.querySelector("#waifu-tool .fa-times").addEventListener("click", () => {
 			localStorage.setItem("waifu-display", Date.now());

@@ -66,32 +66,62 @@
   transform: rotate(360deg);
 }
 
-/* 首页直接显示视频（见 scripts/index-media-excerpt.js） */
-/* 带视频的卡片取消固定高度和两行摘要限制，其他卡片不受影响 */
-#recent-posts .recent-post-item:has(.content iframe) {
+/* 首页显示带格式的摘要 / 视频（见 scripts/index-media-excerpt.js） */
+/* 这些卡片取消固定高度和两行摘要限制，其他卡片不受影响 */
+#recent-posts .recent-post-item:has(.index-rich) {
   height: auto;
 }
 
-/* 高度改成 auto 后，卡片上下没有留白，视频会贴着卡片底边，这里补上 */
-#recent-posts .recent-post-item:has(.content iframe) > .recent-post-info {
+/* 高度改成 auto 后，卡片上下没有留白，内容会贴着卡片底边，这里补上 */
+#recent-posts .recent-post-item:has(.index-rich) > .recent-post-info {
   padding-top: 32px;
   padding-bottom: 36px;
 }
 
 @media screen and (max-width: 768px) {
-  #recent-posts .recent-post-item:has(.content iframe) > .recent-post-info {
+  #recent-posts .recent-post-item:has(.index-rich) > .recent-post-info {
     padding-top: 20px;
     padding-bottom: 24px;
   }
 }
 
-#recent-posts .recent-post-item .content:has(iframe) {
+#recent-posts .recent-post-item .content:has(.index-rich) {
   display: block;
   overflow: visible;
   -webkit-line-clamp: unset;
 }
 
-#recent-posts .recent-post-item .content iframe {
+/* 段落、标题、列表之间的间距，和文章页接近但更紧凑 */
+#recent-posts .index-rich > :first-child {
+  margin-top: 0;
+}
+
+#recent-posts .index-rich > :last-child {
+  margin-bottom: 0;
+}
+
+#recent-posts .index-rich p {
+  margin: 0 0 .6rem;
+}
+
+#recent-posts .index-rich :is(h1, h2, h3, h4, h5, h6) {
+  margin: .8rem 0 .4rem;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+#recent-posts .index-rich :is(ul, ol) {
+  margin: 0 0 .6rem;
+  padding-left: 1.5em;
+}
+
+#recent-posts .index-rich img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+#recent-posts .index-rich iframe {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
