@@ -24,7 +24,7 @@
 
 #waifu {
 	bottom: -1000px;
-	right: 15px;
+	right: 60px; /* 给右下角的按钮（右侧约 45px 宽）让出位置，避免工具栏和按钮重叠 */
 	line-height: 0;
 	position: fixed;
 	transform: translateY(3px);
