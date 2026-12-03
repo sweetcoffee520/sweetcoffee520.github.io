@@ -195,3 +195,42 @@
 [data-theme="dark"] .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon path {
   fill: #999;
 }
+
+/* ---------- 中英切换（见 source/js/translate-en.js） ---------- */
+/* 右下角的「EN / 中」按钮：文字按钮，字号比图标小一点 */
+#rightside #translateEnLink {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 自动翻译后左下角的提示条 */
+#translate-toast {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1001;
+  max-width: calc(100vw - 40px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(30, 30, 30, .9);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+
+#translate-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#translate-toast a {
+  margin-left: .5em;
+  color: #49b1f5;
+  text-decoration: underline;
+}
