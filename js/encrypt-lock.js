@@ -5,7 +5,7 @@ window.addEventListener('hexo-blog-decrypt', function () {
   document.querySelectorAll('.hbe-forget-button').forEach(function (btn) {
     if (btn.dataset.lock) return
     btn.dataset.lock = '1'
-    btn.textContent = '加密文章'
+    btn.textContent = '再次锁定'
     btn.title = '锁定这篇文章，下次查看需要重新输入密码'
     // 插件自己的点击处理（删除密钥）先执行，这里随后刷新页面
     btn.addEventListener('click', function () {
