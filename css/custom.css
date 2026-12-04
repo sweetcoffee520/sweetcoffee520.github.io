@@ -234,3 +234,130 @@
   color: #49b1f5;
   text-decoration: underline;
 }
+
+/* ---------------------------------------------------------------
+   加密文章的密码框（hexo-blog-encrypt），替换插件自带的灰色大输入框
+   --------------------------------------------------------------- */
+/* 只在未解密（有密码框）时居中；解密后正文仍在这个容器里，要保持正常排版 */
+#hexo-blog-encrypt:has(.hbe-form) {
+  display: flex;
+  justify-content: center;
+  margin: 2.5rem 0;
+}
+#hexo-blog-encrypt .hbe-content {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem 1.75rem 1.5rem;
+  border: 1px solid rgba(73, 177, 245, .25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .6);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .06);
+  text-align: center;
+}
+/* 锁图标 */
+#hexo-blog-encrypt .hbe-content::before {
+  content: '\f023';
+  display: block;
+  margin-bottom: .75rem;
+  font: 900 2.2rem/1 'Font Awesome 7 Free';
+  color: #49b1f5;
+}
+#hexo-blog-encrypt .hbe-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .9rem;
+  margin: 0;
+}
+/* 提示语放在输入框上方 */
+#hexo-blog-encrypt .hbe-input {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .9rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+}
+#hexo-blog-encrypt .hbe-input-label,
+#hexo-blog-encrypt .hbe-input-label-content {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  transform: none;
+  opacity: 1;
+  color: #4c4948;
+  font-size: 1rem;
+  font-weight: normal;
+  text-align: center;
+  pointer-events: none;
+}
+#hexo-blog-encrypt .hbe-input-label::before,
+#hexo-blog-encrypt .hbe-input-label::after {
+  display: none;
+}
+#hexo-blog-encrypt .hbe-input-field {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: .6rem .9rem;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  background: #fff;
+  color: #4c4948;
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: .15em;
+  opacity: 1;
+  transition: border-color .2s, box-shadow .2s;
+}
+#hexo-blog-encrypt .hbe-input-field:focus {
+  outline: none;
+  border-color: #49b1f5;
+  box-shadow: 0 0 0 3px rgba(73, 177, 245, .2);
+}
+#hexo-blog-encrypt .hbe-button {
+  width: 100%;
+  margin: 0;
+  padding: .55rem 0;
+  border: none;
+  border-radius: 8px;
+  background: #49b1f5;
+  color: #fff;
+  font-size: 1rem;
+  letter-spacing: .3em;
+  cursor: pointer;
+  transition: background .2s;
+}
+#hexo-blog-encrypt .hbe-button:hover,
+#hexo-blog-encrypt .hbe-button:focus {
+  background: #1e9bf0;
+}
+#hexo-blog-encrypt .hbe-error {
+  margin: 0;
+  color: #e5534b;
+  font-size: .9rem;
+}
+#hexo-blog-encrypt .hbe-error:empty {
+  display: none;
+}
+[data-theme='dark'] #hexo-blog-encrypt .hbe-content {
+  border-color: rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .04);
+}
+[data-theme='dark'] #hexo-blog-encrypt .hbe-input-label,
+[data-theme='dark'] #hexo-blog-encrypt .hbe-input-label-content {
+  color: rgba(255, 255, 255, .7);
+}
+[data-theme='dark'] #hexo-blog-encrypt .hbe-input-field {
+  border-color: rgba(255, 255, 255, .15);
+  background: rgba(0, 0, 0, .3);
+  color: rgba(255, 255, 255, .85);
+}
+/* 加密文章没解密前，隐藏评论区和右下角的“直达评论”按钮；
+   评论区设为滚动到才加载（comments.lazyload），隐藏时不会加载 Gitalk */
+body:has(#hexo-blog-encrypt .hbe-form) #post-comment,
+body:has(#hexo-blog-encrypt .hbe-form) #to_comment {
+  display: none;
+}
